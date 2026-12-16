@@ -145,6 +145,56 @@
     }
 
     function build_radio_buttons(div_id, rb_name) {
+        // Split each test name into platform and version
+        // accumultate the platforms and versions
+        conset platforms = new set();
+        conset versions = new set();
+        
+        for (const index in test_names) {
+          const parts = test_names[index].split(" ");
+          platforms.add(parts[0]);
+          versions.add(parts[1])
+        }
+
+        // Create a grid of these templates vs. versions
+        const grid_container = document.getElementById("grid-container");
+        const grid_row_count = platforms.length;
+        const grid_column_count = versions.length;
+        const totalItems = grid_row_count* grid_colun_count; // Not all populated
+
+        let column_widths = "";
+        let col_width = "150px ";
+        for (let i = 0; i < grid_column_count; i++) {
+                            column_widths += col_width;
+                            }
+        grid_container.styl.gridTemplateColumns = column_widths;
+                            let row_heights = "";
+                            let row_height = "100 px";
+                            for (let i = 0 ; i < grid_row_count; i++) {
+                                                 row_heights += row_height;
+                                                 }
+        grid_container.style.gridTemplateRows = row_heights;
+                            
+
+    // 1. Generate the grid items programmatically
+    for (let i = 1; i  {
+    // Ensure the clicked element is actually a grid item
+    const clickedItem = event.target.closest(".grid-item");
+
+    if (!clickedItem) return;
+
+    // Toggle selection class
+    clickedItem.classList.toggle("selected");
+
+    // Optional: Get an array of all currently selected IDs
+    const selectedIDs = Array.from(container.querySelectorAll(".grid-item.selected"))
+    .map(item => item.dataset.id);
+
+    console.log("Selected IDs:", selectedIDs);
+    });
+
+        // Populate each with the 
+
         const div = document.getElementById(div_id);
         for (const index in test_names) {
             const name = test_names[index];
@@ -261,6 +311,44 @@
           clear: none;
         }
       </style>
+
+      <style>
+        .grid-container {
+        display: grid;
+        /* Automatically wraps items, sizing them to a minimum of 80px and max of 1 fraction of space */
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 10px;
+        padding: 10px;
+        max-width: 600px;
+        }
+
+        .grid-item {
+        aspect-ratio: 1; /* Makes items perfectly square */
+        background-color: #f0f0f0;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+/* Hover style */
+.grid-item:hover {
+  background-color: #e0e0e0;
+  border-color: #999;
+}
+
+/* Selected style */
+.grid-item.selected {
+  background-color: #4caf50;
+  color: white;
+  border-color: #2e7d32;
+}        
+        </style>
 </head>
 
   <body onLoad="build_page()">
@@ -275,6 +363,9 @@
         </div>
       </div>
       </div>
+
+    <div id="grid-container" class="grid-container"></div>
+
     <div id="heat_map_container"></div>
 
   </body>

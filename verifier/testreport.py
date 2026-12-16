@@ -24,6 +24,10 @@ import re
 from string import Template
 import sys
 
+# Logger for this function
+logger = logging.getLogger('test_report')
+logger.setLevel(logging.DEBUG)
+
 sys.path.append('../testdriver')
 from datasets import testType
 from datasets import ICUVersionMap
